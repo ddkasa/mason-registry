@@ -1,0 +1,31 @@
+---
+name: vala-language-server
+description: Varnish configuration language server.
+homepage: https://github.com/M4R7iNP/varnishls
+licenses:
+  - LGPL-2.1-or-later
+languages:
+  - VCL
+categories:
+  - LSP
+  - Formatter
+
+source:
+  id: pkg:github/M4R7iNP/varnishls@1.0.0
+  asset:
+    - target: darwin_arm64
+      file: varnishls-aarch64-apple-darwin
+    - target: darwin_x64
+      file: varnishls-x86_64-apple-darwin
+    - target: linux_x64_gnu
+      file: varnishls-x86_64-unknown-linux-gnu
+    - target: win_x64
+      file: varnishls-x86_64-windows-msvc.exe
+
+bin:
+  varnishls: "{{source}}"
+
+ci_skip: true
+
+neovim:
+  lspconfig: varnishls
